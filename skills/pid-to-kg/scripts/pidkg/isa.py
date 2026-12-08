@@ -24,6 +24,8 @@ def normalize_tag(raw: Optional[str]) -> Optional[str]:
     s = str(raw).translate(_DASHES).strip().strip("\"'").upper()
     if not s:
         return None
+    # "100, 002" and "100.002" are the same area.loop number on some W/WW sets.
+    s = re.sub(r"(?<=\d),\s*(?=\d)", ".", s)
     s = re.sub(r"[\s_/]*-[\s_/]*", "-", s)
     s = re.sub(r"[\s_]+", "-", s)
     s = re.sub(r"-{2,}", "-", s).strip("-")

@@ -68,3 +68,11 @@ def test_ww_numbering_styles():
     t = parse_isa_tag("LIT-100.114A")
     assert t is not None and t.number == "100.114" and t.suffix == "A"
     assert parse_isa_tag("LSH-100.") is None  # truncated tag stays unparsed
+
+
+def test_comma_area_loop_separator():
+    # Field bubbles printed "100, 002" match panel bubbles printed "100.002".
+    assert normalize_tag("FIT 100, 002") == "FIT-100.002"
+    assert normalize_tag("LIT 100, 114A") == "LIT-100.114A"
+    assert parse_isa_tag("LI 100, 124B").loop_key == "L-100.124"
+    assert normalize_tag("YI 100,") == "YI-100,"  # incomplete tag left as printed
