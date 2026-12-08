@@ -1,0 +1,885 @@
+{
+ "schema_version": "1.0",
+ "page": 9,
+ "sheet": {
+  "revision": null,
+  "drawing_type": "pid",
+  "issue_status": "Design/Build Documents (prepared for EPA submission July 2021; title block says not intended to reflect design requirements)",
+  "drawing_number": "P-101",
+  "title": "HEADWORKS FACILITY P&ID",
+  "legend_notes": [
+   "Bands: SCADA (top), MCP, field.",
+   "Six SCADA points at upper left carry level-type letters (LCH/LAH/LCL/LAL/YA/LI 001) under flow descriptions; tags match P-401 exactly (likely placeholder copy).",
+   "Equipment list along bottom (slide gates, washer spray valves, fine screen, bar racks) shows tag '100' only, numbers incomplete.",
+   "Tag numbers printed both as '100.002' (panel bubbles) and '100, 002' (field bubbles)."
+  ]
+ },
+ "equipment": [
+  {
+   "id": "CH1",
+   "kind": "box",
+   "name": "FINE SCREEN CHANNEL",
+   "bbox": [
+    0.298,
+    0.555,
+    0.585,
+    0.616
+   ],
+   "confidence": 0.85
+  },
+  {
+   "id": "PKG1",
+   "kind": "package_unit",
+   "name": "VENDOR PACKAGE (FINE SCREEN)",
+   "bbox": [
+    0.327,
+    0.488,
+    0.507,
+    0.808
+   ],
+   "confidence": 0.9
+  },
+  {
+   "id": "SCR1",
+   "kind": "screen",
+   "name": "FINE SCREEN (inclined screw screen with motor)",
+   "part_of": "PKG1",
+   "bbox": [
+    0.439,
+    0.555,
+    0.482,
+    0.603
+   ],
+   "confidence": 0.85
+  },
+  {
+   "id": "VCP1",
+   "kind": "other",
+   "name": "VCP 100, (vendor control panel)",
+   "part_of": "PKG1",
+   "bbox": [
+    0.333,
+    0.415,
+    0.499,
+    0.463
+   ],
+   "confidence": 0.85,
+   "notes": "Tag printed 'VCP 100,' with number incomplete"
+  },
+  {
+   "id": "BRC1",
+   "kind": "screen",
+   "name": "MANUAL BAR RACK CHANNEL",
+   "bbox": [
+    0.657,
+    0.409,
+    0.759,
+    0.475
+   ],
+   "confidence": 0.8
+  },
+  {
+   "id": "GRT1",
+   "kind": "separator",
+   "name": "GRIT REMOVAL TANK",
+   "bbox": [
+    0.805,
+    0.504,
+    0.829,
+    0.545
+   ],
+   "confidence": 0.9
+  },
+  {
+   "id": "BIN1",
+   "kind": "bin",
+   "name": "BAG OR CONTAINER",
+   "bbox": [
+    0.524,
+    0.711,
+    0.569,
+    0.745
+   ],
+   "confidence": 0.9
+  }
+ ],
+ "components": [
+  {
+   "id": "FLUME1",
+   "kind": "other",
+   "name": "FLOW METER (flume / throat section)",
+   "bbox": [
+    0.172,
+    0.581,
+    0.208,
+    0.611
+   ],
+   "confidence": 0.7
+  },
+  {
+   "id": "WEIR1",
+   "kind": "other",
+   "name": "OVERFLOW WEIR",
+   "bbox": [
+    0.593,
+    0.445,
+    0.612,
+    0.465
+   ],
+   "confidence": 0.85
+  },
+  {
+   "id": "SV1",
+   "kind": "solenoid_valve",
+   "actuator": "solenoid",
+   "name": "SCREENING WASHER SPRAY WATER VALVE",
+   "bbox": [
+    0.345,
+    0.685,
+    0.36,
+    0.708
+   ],
+   "confidence": 0.85
+  },
+  {
+   "id": "SV2",
+   "kind": "solenoid_valve",
+   "actuator": "solenoid",
+   "name": "SCREENING WASHER SPRAY WATER VALVE",
+   "bbox": [
+    0.363,
+    0.725,
+    0.378,
+    0.749
+   ],
+   "confidence": 0.85
+  },
+  {
+   "id": "SV3",
+   "kind": "solenoid_valve",
+   "actuator": "solenoid",
+   "name": "SCREENING WASHER SPRAY WATER VALVE",
+   "bbox": [
+    0.382,
+    0.766,
+    0.397,
+    0.789
+   ],
+   "confidence": 0.85
+  }
+ ],
+ "instruments": [
+  {
+   "id": "LCH-001",
+   "tag": "LCH 001",
+   "location": "scada",
+   "bbox": [
+    0.068,
+    0.085,
+    0.091,
+    0.112
+   ],
+   "confidence": 0.9,
+   "name": "FLOW METER VAULT"
+  },
+  {
+   "id": "LAH-001",
+   "tag": "LAH 001",
+   "location": "scada",
+   "bbox": [
+    0.091,
+    0.085,
+    0.114,
+    0.112
+   ],
+   "confidence": 0.9,
+   "name": "HIGH INFLUENT FLOW"
+  },
+  {
+   "id": "LCL-001",
+   "tag": "LCL 001",
+   "location": "scada",
+   "bbox": [
+    0.112,
+    0.085,
+    0.135,
+    0.112
+   ],
+   "confidence": 0.9,
+   "name": "INFLUENT FLOW TOTAL YSTDAY"
+  },
+  {
+   "id": "LAL-001",
+   "tag": "LAL 001",
+   "location": "scada",
+   "bbox": [
+    0.135,
+    0.085,
+    0.158,
+    0.112
+   ],
+   "confidence": 0.9,
+   "name": "INFLUENT TOTAL TODAY"
+  },
+  {
+   "id": "YA-001",
+   "tag": "YA 001",
+   "location": "scada",
+   "bbox": [
+    0.156,
+    0.085,
+    0.179,
+    0.112
+   ],
+   "confidence": 0.9,
+   "name": "INFLUENT FLOW TOTAL"
+  },
+  {
+   "id": "LI-001",
+   "tag": "LI 001",
+   "location": "scada",
+   "bbox": [
+    0.179,
+    0.085,
+    0.202,
+    0.112
+   ],
+   "confidence": 0.9,
+   "name": "INFLUENT FLOW RATE"
+  },
+  {
+   "id": "LAH-100.125-scada",
+   "tag": "LAH 100.125",
+   "location": "scada",
+   "bbox": [
+    0.32,
+    0.085,
+    0.343,
+    0.112
+   ],
+   "confidence": 0.9,
+   "name": "SCREEN HIGH 2 LEVEL"
+  },
+  {
+   "id": "LDAH-100.124-scada",
+   "tag": "LDAH 100.124",
+   "location": "scada",
+   "bbox": [
+    0.352,
+    0.085,
+    0.375,
+    0.112
+   ],
+   "confidence": 0.9,
+   "name": "SCREEN 2 HIGH LEVEL"
+  },
+  {
+   "id": "LDAH-100.115",
+   "tag": "LDAH 100.115",
+   "location": "scada",
+   "bbox": [
+    0.379,
+    0.085,
+    0.402,
+    0.112
+   ],
+   "confidence": 0.9,
+   "name": "SCREEN 2 FAULT"
+  },
+  {
+   "id": "LI-100.124A",
+   "tag": "LI 100, 124A",
+   "location": "scada",
+   "bbox": [
+    0.44,
+    0.085,
+    0.463,
+    0.112
+   ],
+   "confidence": 0.9,
+   "name": "SCREEN 2 UP STREAM LEVEL"
+  },
+  {
+   "id": "LI-100.124B",
+   "tag": "LI 100, 124B",
+   "location": "scada",
+   "bbox": [
+    0.471,
+    0.085,
+    0.494,
+    0.112
+   ],
+   "confidence": 0.9,
+   "name": "SCREEN 2 DOWN STREAM"
+  },
+  {
+   "id": "LDI-100.124",
+   "tag": "LDI 100.124",
+   "location": "scada",
+   "bbox": [
+    0.501,
+    0.085,
+    0.524,
+    0.112
+   ],
+   "confidence": 0.9,
+   "name": "SCREEN 2 DIFF LEVEL"
+  },
+  {
+   "id": "YI-auto",
+   "tag": null,
+   "location": "scada",
+   "bbox": [
+    0.532,
+    0.085,
+    0.555,
+    0.112
+   ],
+   "confidence": 0.9,
+   "name": "SCREEN 2 IN AUTO",
+   "function": "YI",
+   "notes": "Printed 'YI 100,' with number incomplete"
+  },
+  {
+   "id": "YI-run",
+   "tag": null,
+   "location": "scada",
+   "bbox": [
+    0.562,
+    0.085,
+    0.585,
+    0.112
+   ],
+   "confidence": 0.9,
+   "name": "SCREEN 2 RUNNING",
+   "function": "YI",
+   "notes": "Printed 'YI 100,' with number incomplete"
+  },
+  {
+   "id": "YA-007",
+   "tag": "YA 007",
+   "location": "scada",
+   "bbox": [
+    0.666,
+    0.085,
+    0.689,
+    0.112
+   ],
+   "confidence": 0.9,
+   "name": "PS-2 FAULT"
+  },
+  {
+   "id": "FI-100.002",
+   "tag": "FI 100.002",
+   "location": "dcs",
+   "bbox": [
+    0.179,
+    0.195,
+    0.202,
+    0.223
+   ],
+   "confidence": 0.9,
+   "notes": "Circle-in-square with bar; mapped to 'dcs' per skill guide"
+  },
+  {
+   "id": "LAH-100.125-panel",
+   "tag": "LAH 100.125",
+   "location": "dcs",
+   "bbox": [
+    0.32,
+    0.199,
+    0.343,
+    0.227
+   ],
+   "confidence": 0.9
+  },
+  {
+   "id": "LDAH-100.124-panel",
+   "tag": "LDAH 100.124",
+   "location": "dcs",
+   "bbox": [
+    0.352,
+    0.199,
+    0.375,
+    0.227
+   ],
+   "confidence": 0.9
+  },
+  {
+   "id": "LDAH-panel-3",
+   "tag": null,
+   "location": "dcs",
+   "bbox": [
+    0.379,
+    0.199,
+    0.402,
+    0.227
+   ],
+   "confidence": 0.9,
+   "function": "LDAH",
+   "notes": "Printed 'LDAH 100..' with number incomplete"
+  },
+  {
+   "id": "LAH-panel-PS2",
+   "tag": null,
+   "location": "dcs",
+   "bbox": [
+    0.666,
+    0.196,
+    0.689,
+    0.224
+   ],
+   "confidence": 0.9,
+   "function": "LAH",
+   "notes": "Printed 'LAH 100,' with number incomplete"
+  },
+  {
+   "id": "FIT-100.002",
+   "tag": "FIT 100, 002",
+   "location": "field",
+   "bbox": [
+    0.178,
+    0.495,
+    0.201,
+    0.522
+   ],
+   "confidence": 0.9,
+   "measures": {
+    "item": "FLUME1"
+   },
+   "notes": "Ultrasonic sensor over flume; 120 V power from 'ES'"
+  },
+  {
+   "id": "LSH-100.115",
+   "tag": "LSH 100, 115",
+   "location": "field",
+   "bbox": [
+    0.33,
+    0.515,
+    0.353,
+    0.543
+   ],
+   "confidence": 0.9,
+   "measures": {
+    "item": "CH1"
+   }
+  },
+  {
+   "id": "LIT-100.114A",
+   "tag": "LIT 100, 114A",
+   "location": "field",
+   "bbox": [
+    0.398,
+    0.5,
+    0.421,
+    0.528
+   ],
+   "confidence": 0.9,
+   "measures": {
+    "item": "CH1"
+   },
+   "notes": "Upstream of screen (ultrasonic)"
+  },
+  {
+   "id": "LIT-100.114B",
+   "tag": "LIT 100, 114B",
+   "location": "field",
+   "bbox": [
+    0.481,
+    0.495,
+    0.504,
+    0.522
+   ],
+   "confidence": 0.9,
+   "measures": {
+    "item": "CH1"
+   },
+   "notes": "Downstream of screen (ultrasonic)"
+  },
+  {
+   "id": "LSH-PS2",
+   "tag": null,
+   "location": "field",
+   "bbox": [
+    0.666,
+    0.37,
+    0.689,
+    0.398
+   ],
+   "confidence": 0.9,
+   "function": "LSH",
+   "measures": {
+    "item": "BRC1"
+   },
+   "notes": "Printed 'LSH 100,' with number incomplete"
+  }
+ ],
+ "lines": [
+  {
+   "id": "L1",
+   "from": "B_RS",
+   "to": "CH1",
+   "path": [
+    "FLUME1"
+   ],
+   "flow_direction": "shown"
+  },
+  {
+   "id": "L2",
+   "from": {
+    "line": "L1",
+    "after": "FLUME1"
+   },
+   "to": "BRC1",
+   "path": [
+    "WEIR1"
+   ],
+   "flow_direction": "shown",
+   "notes": "Bypass over the fine screen channel to the overflow weir and bar rack"
+  },
+  {
+   "id": "L3",
+   "from": "CH1",
+   "to": {
+    "line": "L2"
+   },
+   "path": [],
+   "flow_direction": "shown",
+   "confidence": 0.6,
+   "notes": "Vertical from fine screen channel rising to the weir junction; purpose not labeled"
+  },
+  {
+   "id": "L4",
+   "from": "CH1",
+   "to": "GRT1",
+   "path": [],
+   "flow_direction": "shown"
+  },
+  {
+   "id": "L5",
+   "from": "BRC1",
+   "to": {
+    "line": "L4"
+   },
+   "path": [],
+   "flow_direction": "shown"
+  },
+  {
+   "id": "L6",
+   "from": "GRT1",
+   "to": "B_TOMBR",
+   "path": [],
+   "flow_direction": "shown"
+  },
+  {
+   "id": "L7",
+   "line_number": "3W",
+   "service": "UTILITY WATER",
+   "from": "B_UW",
+   "to": "B_OU",
+   "path": [],
+   "flow_direction": "shown"
+  },
+  {
+   "id": "L8",
+   "service": "UTILITY WATER",
+   "from": {
+    "line": "L7"
+   },
+   "to": "SCR1",
+   "path": [
+    "SV3"
+   ],
+   "flow_direction": "shown"
+  },
+  {
+   "id": "L9",
+   "service": "UTILITY WATER",
+   "from": {
+    "line": "L8"
+   },
+   "to": "SCR1",
+   "path": [
+    "SV2"
+   ],
+   "flow_direction": "shown"
+  },
+  {
+   "id": "L10",
+   "service": "UTILITY WATER",
+   "from": {
+    "line": "L9"
+   },
+   "to": "SCR1",
+   "path": [
+    "SV1"
+   ],
+   "flow_direction": "shown"
+  },
+  {
+   "id": "L11",
+   "service": "SCREENINGS",
+   "from": "SCR1",
+   "to": "BIN1",
+   "path": [],
+   "flow_direction": "shown"
+  }
+ ],
+ "signals": [
+  {
+   "from": "FIT-100.002",
+   "to": "FI-100.002",
+   "type": "electrical",
+   "purpose": "measurement",
+   "confidence": 0.85
+  },
+  {
+   "from": "FI-100.002",
+   "to": "LCH-001",
+   "type": "software",
+   "purpose": "measurement",
+   "confidence": 0.7
+  },
+  {
+   "from": "FI-100.002",
+   "to": "LAH-001",
+   "type": "software",
+   "purpose": "measurement",
+   "confidence": 0.7
+  },
+  {
+   "from": "FI-100.002",
+   "to": "LCL-001",
+   "type": "software",
+   "purpose": "measurement",
+   "confidence": 0.7
+  },
+  {
+   "from": "FI-100.002",
+   "to": "LAL-001",
+   "type": "software",
+   "purpose": "measurement",
+   "confidence": 0.7
+  },
+  {
+   "from": "FI-100.002",
+   "to": "YA-001",
+   "type": "software",
+   "purpose": "measurement",
+   "confidence": 0.7
+  },
+  {
+   "from": "FI-100.002",
+   "to": "LI-001",
+   "type": "software",
+   "purpose": "measurement",
+   "confidence": 0.7
+  },
+  {
+   "from": "LSH-100.115",
+   "to": "VCP1",
+   "type": "electrical",
+   "purpose": "measurement",
+   "confidence": 0.85
+  },
+  {
+   "from": "LIT-100.114A",
+   "to": "VCP1",
+   "type": "electrical",
+   "purpose": "measurement",
+   "confidence": 0.85
+  },
+  {
+   "from": "LIT-100.114B",
+   "to": "VCP1",
+   "type": "electrical",
+   "purpose": "measurement",
+   "confidence": 0.85
+  },
+  {
+   "from": "VCP1",
+   "to": "SCR1",
+   "type": "electrical",
+   "purpose": "control",
+   "confidence": 0.75
+  },
+  {
+   "from": "VCP1",
+   "to": "SV1",
+   "type": "electrical",
+   "purpose": "control",
+   "confidence": 0.75
+  },
+  {
+   "from": "VCP1",
+   "to": "SV2",
+   "type": "electrical",
+   "purpose": "control",
+   "confidence": 0.75
+  },
+  {
+   "from": "VCP1",
+   "to": "SV3",
+   "type": "electrical",
+   "purpose": "control",
+   "confidence": 0.75
+  },
+  {
+   "from": "VCP1",
+   "to": "LAH-100.125-panel",
+   "type": "electrical",
+   "purpose": "alarm",
+   "confidence": 0.7
+  },
+  {
+   "from": "VCP1",
+   "to": "LDAH-100.124-panel",
+   "type": "electrical",
+   "purpose": "alarm",
+   "confidence": 0.7
+  },
+  {
+   "from": "VCP1",
+   "to": "LDAH-panel-3",
+   "type": "electrical",
+   "purpose": "alarm",
+   "confidence": 0.7
+  },
+  {
+   "from": "LAH-100.125-panel",
+   "to": "LAH-100.125-scada",
+   "type": "software",
+   "purpose": "alarm",
+   "confidence": 0.85
+  },
+  {
+   "from": "LDAH-100.124-panel",
+   "to": "LDAH-100.124-scada",
+   "type": "software",
+   "purpose": "alarm",
+   "confidence": 0.85
+  },
+  {
+   "from": "LDAH-panel-3",
+   "to": "LDAH-100.115",
+   "type": "software",
+   "purpose": "alarm",
+   "confidence": 0.7
+  },
+  {
+   "from": "VCP1",
+   "to": "LI-100.124A",
+   "type": "software",
+   "purpose": "measurement",
+   "confidence": 0.8
+  },
+  {
+   "from": "VCP1",
+   "to": "LI-100.124B",
+   "type": "software",
+   "purpose": "measurement",
+   "confidence": 0.8
+  },
+  {
+   "from": "VCP1",
+   "to": "LDI-100.124",
+   "type": "software",
+   "purpose": "measurement",
+   "confidence": 0.8
+  },
+  {
+   "from": "VCP1",
+   "to": "YI-auto",
+   "type": "software",
+   "purpose": "status",
+   "confidence": 0.8
+  },
+  {
+   "from": "VCP1",
+   "to": "YI-run",
+   "type": "software",
+   "purpose": "status",
+   "confidence": 0.8
+  },
+  {
+   "from": "LSH-PS2",
+   "to": "LAH-panel-PS2",
+   "type": "electrical",
+   "purpose": "alarm",
+   "confidence": 0.85
+  },
+  {
+   "from": "LAH-panel-PS2",
+   "to": "YA-007",
+   "type": "software",
+   "purpose": "alarm",
+   "confidence": 0.8
+  }
+ ],
+ "off_page_connectors": [],
+ "boundaries": [
+  {
+   "id": "B_RS",
+   "name": "RS FROM PAHALA",
+   "direction": "source",
+   "bbox": [
+    0.067,
+    0.588,
+    0.102,
+    0.603
+   ]
+  },
+  {
+   "id": "B_TOMBR",
+   "name": "TO MBR",
+   "direction": "sink",
+   "bbox": [
+    0.853,
+    0.509,
+    0.886,
+    0.524
+   ],
+   "notes": "No drawing number on this flag; P-201 shows 'SCREENED INFLT FROM HEADWORKS REF SHT P101'"
+  },
+  {
+   "id": "B_UW",
+   "name": "3W UTILITY WATER",
+   "direction": "source",
+   "bbox": [
+    0.059,
+    0.853,
+    0.093,
+    0.871
+   ]
+  },
+  {
+   "id": "B_OU",
+   "name": "OTHER USES",
+   "direction": "sink",
+   "bbox": [
+    0.842,
+    0.855,
+    0.885,
+    0.871
+   ]
+  }
+ ],
+ "tiles_reviewed": [
+  "r1c1",
+  "r1c2",
+  "r1c3",
+  "r1c4",
+  "r2c1",
+  "r2c2",
+  "r2c3",
+  "r2c4",
+  "r3c1",
+  "r3c2",
+  "r3c3",
+  "r3c4"
+ ],
+ "unreadable": [
+  "Tag numbers incomplete: VCP 100,; YI 100, (x2); LDAH 100..; LAH 100,; LSH 100,",
+  "Equipment list along bottom: tags shown as '100' only (screening slide gates, washer spray valves, fine screen, bar rack slide gates, manual bar rack)"
+ ]
+}

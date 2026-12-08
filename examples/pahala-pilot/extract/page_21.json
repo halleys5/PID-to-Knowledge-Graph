@@ -1,0 +1,465 @@
+{
+ "schema_version": "1.0",
+ "page": 21,
+ "sheet": {
+  "revision": null,
+  "drawing_type": "pid",
+  "issue_status": "Design/Build Documents (prepared for EPA submission July 2021; title block says not intended to reflect design requirements)",
+  "drawing_number": "P-401",
+  "title": "IRRIGATION EQUALIZATION TANK P&ID",
+  "legend_notes": [
+   "Top band is SCADA screen points (trapezoid symbols); several share one printed tag: LCH-001 x2, LCL-001 x3.",
+   "Untagged interlock diamond 'I' on the SCADA bus ties the lead/lag/all-stop setpoints to LAH-402; not modeled as a node."
+  ]
+ },
+ "equipment": [
+  {
+   "id": "CB1",
+   "kind": "other",
+   "name": "CONTACT BASIN",
+   "bbox": [
+    0.223,
+    0.757,
+    0.267,
+    0.775
+   ],
+   "confidence": 0.9
+  },
+  {
+   "id": "TK1",
+   "kind": "tank",
+   "name": "TANK",
+   "notes": "Sheet title: Irrigation Equalization Tank",
+   "bbox": [
+    0.327,
+    0.623,
+    0.517,
+    0.849
+   ],
+   "confidence": 0.95
+  }
+ ],
+ "components": [],
+ "instruments": [
+  {
+   "id": "LCH-001-a",
+   "tag": "LCH 001",
+   "location": "scada",
+   "bbox": [
+    0.239,
+    0.085,
+    0.261,
+    0.112
+   ],
+   "confidence": 0.9,
+   "name": "HI LEVEL SP"
+  },
+  {
+   "id": "LAH-001",
+   "tag": "LAH 001",
+   "location": "scada",
+   "bbox": [
+    0.261,
+    0.085,
+    0.284,
+    0.112
+   ],
+   "confidence": 0.9,
+   "name": "TANK LEVEL HI"
+  },
+  {
+   "id": "LCL-001-a",
+   "tag": "LCL 001",
+   "location": "scada",
+   "bbox": [
+    0.283,
+    0.085,
+    0.305,
+    0.112
+   ],
+   "confidence": 0.9,
+   "name": "LO LEVEL SP"
+  },
+  {
+   "id": "LAL-001",
+   "tag": "LAL 001",
+   "location": "scada",
+   "bbox": [
+    0.305,
+    0.085,
+    0.328,
+    0.112
+   ],
+   "confidence": 0.9,
+   "name": "TANK LEVEL LOW"
+  },
+  {
+   "id": "YA-001",
+   "tag": "YA 001",
+   "location": "scada",
+   "bbox": [
+    0.327,
+    0.085,
+    0.35,
+    0.112
+   ],
+   "confidence": 0.9,
+   "name": "XMTR FAULT"
+  },
+  {
+   "id": "LI-001",
+   "tag": "LI 001",
+   "location": "scada",
+   "bbox": [
+    0.349,
+    0.085,
+    0.372,
+    0.112
+   ],
+   "confidence": 0.9,
+   "name": "TANK LEVEL"
+  },
+  {
+   "id": "LCH-001-b",
+   "tag": "LCH 001",
+   "location": "scada",
+   "bbox": [
+    0.371,
+    0.085,
+    0.394,
+    0.112
+   ],
+   "confidence": 0.9,
+   "name": "LEAD START SP"
+  },
+  {
+   "id": "LCL-001-b",
+   "tag": "LCL 001",
+   "location": "scada",
+   "bbox": [
+    0.393,
+    0.085,
+    0.416,
+    0.112
+   ],
+   "confidence": 0.9,
+   "name": "LAG START SP"
+  },
+  {
+   "id": "LCL-001-c",
+   "tag": "LCL 001",
+   "location": "scada",
+   "bbox": [
+    0.415,
+    0.085,
+    0.438,
+    0.112
+   ],
+   "confidence": 0.9,
+   "name": "ALL STOP SP"
+  },
+  {
+   "id": "LAH-402-scada",
+   "tag": "LAH 402",
+   "location": "scada",
+   "bbox": [
+    0.452,
+    0.085,
+    0.474,
+    0.112
+   ],
+   "confidence": 0.9,
+   "name": "EQUALIZATION TANK HI LEVEL"
+  },
+  {
+   "id": "FIR-403",
+   "tag": "FIR 403",
+   "location": "scada",
+   "bbox": [
+    0.64,
+    0.085,
+    0.663,
+    0.112
+   ],
+   "confidence": 0.9,
+   "name": "FLOW"
+  },
+  {
+   "id": "LI-401",
+   "tag": "LI 401",
+   "location": "dcs",
+   "bbox": [
+    0.349,
+    0.198,
+    0.372,
+    0.226
+   ],
+   "confidence": 0.9,
+   "notes": "Circle-in-square with bar (ISA shared display); mapped to 'dcs' per skill guide; plant has a PLC, not a DCS"
+  },
+  {
+   "id": "LAH-402-panel",
+   "tag": "LAH 402",
+   "location": "dcs",
+   "bbox": [
+    0.452,
+    0.198,
+    0.474,
+    0.226
+   ],
+   "confidence": 0.9,
+   "notes": "Circle-in-square with bar; same printed tag as the SCADA point above it"
+  },
+  {
+   "id": "LI-402",
+   "tag": "LI 402",
+   "location": "field",
+   "bbox": [
+    0.349,
+    0.279,
+    0.372,
+    0.306
+   ],
+   "confidence": 0.9,
+   "notes": "Plain circle; receives LE-401 although numbered 402"
+  },
+  {
+   "id": "LSH-402",
+   "tag": "LSH 402",
+   "location": "field",
+   "bbox": [
+    0.452,
+    0.578,
+    0.474,
+    0.606
+   ],
+   "confidence": 0.9,
+   "measures": {
+    "item": "TK1"
+   },
+   "notes": "Float switch"
+  },
+  {
+   "id": "LE-401",
+   "tag": "LE 401",
+   "location": "field",
+   "bbox": [
+    0.362,
+    0.768,
+    0.385,
+    0.796
+   ],
+   "confidence": 0.9,
+   "measures": {
+    "item": "TK1"
+   },
+   "notes": "Submersible level element"
+  },
+  {
+   "id": "FE-403",
+   "tag": "FE 403",
+   "location": "field",
+   "bbox": [
+    0.64,
+    0.751,
+    0.663,
+    0.778
+   ],
+   "confidence": 0.9,
+   "notes": "Magnetic flowmeter in effluent line; label under meter reads 'FE-' (number missing), bubble above reads FE 403"
+  },
+  {
+   "id": "FIT-403",
+   "tag": "FIT 403",
+   "location": "field",
+   "bbox": [
+    0.64,
+    0.679,
+    0.663,
+    0.706
+   ],
+   "confidence": 0.9
+  }
+ ],
+ "lines": [
+  {
+   "id": "L1",
+   "from": "OPC1",
+   "to": "CB1",
+   "path": [],
+   "flow_direction": "shown"
+  },
+  {
+   "id": "L2",
+   "from": "B1",
+   "to": {
+    "line": "L1"
+   },
+   "path": [],
+   "flow_direction": "shown",
+   "notes": "Hypochlorite solution joins upstream of the contact basin"
+  },
+  {
+   "id": "L3",
+   "from": "CB1",
+   "to": "TK1",
+   "path": [],
+   "flow_direction": "shown"
+  },
+  {
+   "id": "L4",
+   "from": "TK1",
+   "to": "OPC2",
+   "path": [
+    "FE-403"
+   ],
+   "flow_direction": "shown"
+  }
+ ],
+ "signals": [
+  {
+   "from": "LE-401",
+   "to": "LI-402",
+   "type": "electrical",
+   "purpose": "measurement",
+   "confidence": 0.85
+  },
+  {
+   "from": "LI-402",
+   "to": "LI-401",
+   "type": "electrical",
+   "purpose": "measurement",
+   "confidence": 0.85
+  },
+  {
+   "from": "LI-401",
+   "to": "LI-001",
+   "type": "software",
+   "purpose": "measurement",
+   "confidence": 0.85
+  },
+  {
+   "from": "LI-401",
+   "to": "LAH-001",
+   "type": "software",
+   "purpose": "alarm",
+   "confidence": 0.7
+  },
+  {
+   "from": "LI-401",
+   "to": "LAL-001",
+   "type": "software",
+   "purpose": "alarm",
+   "confidence": 0.7
+  },
+  {
+   "from": "LI-401",
+   "to": "YA-001",
+   "type": "software",
+   "purpose": "alarm",
+   "confidence": 0.7
+  },
+  {
+   "from": "LCH-001-a",
+   "to": "LI-401",
+   "type": "software",
+   "purpose": "control",
+   "confidence": 0.6,
+   "notes": "Setpoint on shared SCADA bus; exact destination not drawn"
+  },
+  {
+   "from": "LCL-001-a",
+   "to": "LI-401",
+   "type": "software",
+   "purpose": "control",
+   "confidence": 0.6,
+   "notes": "Setpoint on shared SCADA bus; exact destination not drawn"
+  },
+  {
+   "from": "LSH-402",
+   "to": "LAH-402-panel",
+   "type": "electrical",
+   "purpose": "alarm",
+   "confidence": 0.85
+  },
+  {
+   "from": "LAH-402-panel",
+   "to": "LAH-402-scada",
+   "type": "software",
+   "purpose": "alarm",
+   "confidence": 0.85
+  },
+  {
+   "from": "FE-403",
+   "to": "FIT-403",
+   "type": "electrical",
+   "purpose": "measurement",
+   "confidence": 0.85
+  },
+  {
+   "from": "FIT-403",
+   "to": "FIR-403",
+   "type": "electrical",
+   "purpose": "measurement",
+   "confidence": 0.85
+  }
+ ],
+ "off_page_connectors": [
+  {
+   "id": "OPC1",
+   "direction": "in",
+   "name": "FROM PERMEATE COLLECTION REF SHT P-204",
+   "other_drawing": "P-204",
+   "bbox": [
+    0.108,
+    0.753,
+    0.142,
+    0.768
+   ],
+   "confidence": 0.95
+  },
+  {
+   "id": "OPC2",
+   "direction": "out",
+   "name": "TO EFFLUENT DISPOSAL REF SHT P-501",
+   "other_drawing": "P-501",
+   "bbox": [
+    0.746,
+    0.757,
+    0.779,
+    0.772
+   ],
+   "confidence": 0.95
+  }
+ ],
+ "boundaries": [
+  {
+   "id": "B1",
+   "name": "HYPOCHLORITE SOLUTION",
+   "direction": "source",
+   "bbox": [
+    0.108,
+    0.816,
+    0.142,
+    0.83
+   ]
+  }
+ ],
+ "tiles_reviewed": [
+  "r1c1",
+  "r1c2",
+  "r1c3",
+  "r1c4",
+  "r2c1",
+  "r2c2",
+  "r2c3",
+  "r2c4",
+  "r3c1",
+  "r3c2",
+  "r3c3",
+  "r3c4"
+ ],
+ "unreadable": [
+  "Lead/lag/all-stop setpoints (LCH-001-b, LCL-001-b, LCL-001-c) feed an untagged interlock diamond; no tagged destination"
+ ]
+}

@@ -1,0 +1,1205 @@
+{
+ "schema_version": "1.0",
+ "page": 10,
+ "sheet": {
+  "revision": null,
+  "drawing_type": "pid",
+  "issue_status": "Design/Build Documents (prepared for EPA submission July 2021; title block says not intended to reflect design requirements)",
+  "drawing_number": "P-201",
+  "title": "ANOXIC BASIN",
+  "legend_notes": [
+   "Bands: SCADA HMI, MBR PLC, MCC, REMOTE I/O CABINET 2, field.",
+   "PLC I/O points drawn as untagged diamond-in-square symbols marked DI/DO/AI/AO; recorded as io_type attributes on the SCADA point they serve.",
+   "'TYPICAL FOR 2 PUMPS' over the pump 040121 controls; pump 040122 controls are not drawn.",
+   "Pumps carry no printed tags; instrument numbers 040121/040122 are next to them."
+  ]
+ },
+ "equipment": [
+  {
+   "id": "TNK-040100",
+   "tag": "TNK-040100",
+   "kind": "tank",
+   "name": "AX-01 ANOXIC BASIN",
+   "bbox": [
+    0.287,
+    0.645,
+    0.647,
+    0.796
+   ],
+   "confidence": 0.95
+  },
+  {
+   "id": "MXR-040111",
+   "tag": "MXR-040111",
+   "kind": "mixer",
+   "part_of": "TNK-040100",
+   "bbox": [
+    0.316,
+    0.713,
+    0.344,
+    0.749
+   ],
+   "confidence": 0.95
+  },
+  {
+   "id": "P1",
+   "kind": "pump",
+   "name": "SUBMERSIBLE PUMP (no tag printed)",
+   "bbox": [
+    0.482,
+    0.753,
+    0.503,
+    0.784
+   ],
+   "confidence": 0.9,
+   "notes": "TSH-040121 / ME-040121 adjacent"
+  },
+  {
+   "id": "P2",
+   "kind": "pump",
+   "name": "SUBMERSIBLE PUMP (no tag printed)",
+   "bbox": [
+    0.538,
+    0.753,
+    0.559,
+    0.784
+   ],
+   "confidence": 0.9,
+   "notes": "TSH-040122 / ME-040122 adjacent"
+  },
+  {
+   "id": "VFD-040121",
+   "tag": "VFD-040121",
+   "kind": "other",
+   "name": "VFD",
+   "part_of": "P1",
+   "bbox": [
+    0.538,
+    0.301,
+    0.561,
+    0.329
+   ],
+   "confidence": 0.9,
+   "notes": "Drawn as a bubble in the MCC band; recorded as equipment because 'VFD' would parse as an ISA vibration tag"
+  }
+ ],
+ "components": [
+  {
+   "id": "R1",
+   "kind": "reducer",
+   "bbox": [
+    0.492,
+    0.654,
+    0.503,
+    0.67
+   ],
+   "confidence": 0.6,
+   "notes": "Inverted triangle on pump riser"
+  },
+  {
+   "id": "CV1",
+   "kind": "check_valve",
+   "bbox": [
+    0.492,
+    0.624,
+    0.503,
+    0.643
+   ],
+   "confidence": 0.6,
+   "notes": "Symbol read as check valve; project legend sheet not read"
+  },
+  {
+   "id": "V1",
+   "kind": "other",
+   "bbox": [
+    0.492,
+    0.587,
+    0.503,
+    0.603
+   ],
+   "confidence": 0.5,
+   "notes": "Open diamond on riser; type not identified"
+  },
+  {
+   "id": "R2",
+   "kind": "reducer",
+   "bbox": [
+    0.549,
+    0.654,
+    0.559,
+    0.67
+   ],
+   "confidence": 0.6
+  },
+  {
+   "id": "CV2",
+   "kind": "check_valve",
+   "bbox": [
+    0.549,
+    0.624,
+    0.559,
+    0.643
+   ],
+   "confidence": 0.6
+  },
+  {
+   "id": "V2",
+   "kind": "plug_valve",
+   "bbox": [
+    0.549,
+    0.54,
+    0.559,
+    0.556
+   ],
+   "confidence": 0.5,
+   "notes": "Filled diamond; type not confirmed"
+  },
+  {
+   "id": "R3",
+   "kind": "reducer",
+   "size": "12x10",
+   "bbox": [
+    0.647,
+    0.524,
+    0.657,
+    0.54
+   ],
+   "confidence": 0.85
+  },
+  {
+   "id": "R4",
+   "kind": "reducer",
+   "size": "10x12",
+   "bbox": [
+    0.711,
+    0.524,
+    0.721,
+    0.54
+   ],
+   "confidence": 0.85
+  },
+  {
+   "id": "V3",
+   "kind": "other",
+   "bbox": [
+    0.788,
+    0.524,
+    0.801,
+    0.54
+   ],
+   "confidence": 0.5,
+   "notes": "Bow-tie valve symbol with bar; type not identified"
+  }
+ ],
+ "instruments": [
+  {
+   "id": "ZA-040101",
+   "tag": "ZA 040101",
+   "location": "scada",
+   "bbox": [
+    0.303,
+    0.144,
+    0.326,
+    0.171
+   ],
+   "confidence": 0.9,
+   "name": "FAIL",
+   "notes": "Fed from mixer 040111 run/running points; number differs"
+  },
+  {
+   "id": "YI-040111A",
+   "tag": "YI 040111A",
+   "location": "scada",
+   "bbox": [
+    0.261,
+    0.191,
+    0.284,
+    0.219
+   ],
+   "confidence": 0.9,
+   "name": "RUNNING",
+   "attributes": {
+    "io_type": "DI",
+    "io_location": "MBR PLC"
+   }
+  },
+  {
+   "id": "YC-040111",
+   "tag": "YC 040111",
+   "location": "scada",
+   "bbox": [
+    0.283,
+    0.191,
+    0.306,
+    0.219
+   ],
+   "confidence": 0.9,
+   "name": "RUN",
+   "attributes": {
+    "io_type": "DO",
+    "io_location": "MBR PLC"
+   }
+  },
+  {
+   "id": "YI-040111B",
+   "tag": "YI 040111B",
+   "location": "scada",
+   "bbox": [
+    0.304,
+    0.191,
+    0.327,
+    0.219
+   ],
+   "confidence": 0.9,
+   "name": "REMOTE",
+   "attributes": {
+    "io_type": "DI",
+    "io_location": "MBR PLC"
+   }
+  },
+  {
+   "id": "TAH-040111",
+   "tag": "TAH 040111",
+   "location": "scada",
+   "bbox": [
+    0.325,
+    0.191,
+    0.348,
+    0.219
+   ],
+   "confidence": 0.9,
+   "name": "HIGH TEMP",
+   "attributes": {
+    "io_type": "DI",
+    "io_location": "MBR PLC"
+   }
+  },
+  {
+   "id": "MAH-040111",
+   "tag": "MAH 040111",
+   "location": "scada",
+   "bbox": [
+    0.347,
+    0.191,
+    0.37,
+    0.219
+   ],
+   "confidence": 0.9,
+   "name": "HIGH MOIST",
+   "attributes": {
+    "io_type": "DI",
+    "io_location": "REMOTE I/O CABINET 2"
+   }
+  },
+  {
+   "id": "LAL-040102",
+   "tag": "LAL 040102",
+   "location": "scada",
+   "bbox": [
+    0.41,
+    0.191,
+    0.433,
+    0.219
+   ],
+   "confidence": 0.9,
+   "name": "LOW LEVEL",
+   "attributes": {
+    "io_type": "DI",
+    "io_location": "REMOTE I/O CABINET 2"
+   }
+  },
+  {
+   "id": "LAH-040103",
+   "tag": "LAH 040103",
+   "location": "scada",
+   "bbox": [
+    0.431,
+    0.191,
+    0.454,
+    0.219
+   ],
+   "confidence": 0.9,
+   "name": "HIGH LEVEL",
+   "attributes": {
+    "io_type": "DI",
+    "io_location": "REMOTE I/O CABINET 2"
+   }
+  },
+  {
+   "id": "LIR-040101",
+   "tag": "LIR 040101",
+   "location": "scada",
+   "bbox": [
+    0.453,
+    0.191,
+    0.476,
+    0.219
+   ],
+   "confidence": 0.9,
+   "name": "LEVEL",
+   "attributes": {
+    "io_type": "AI",
+    "io_location": "REMOTE I/O CABINET 2"
+   }
+  },
+  {
+   "id": "LAH-040101",
+   "tag": "LAH 040101",
+   "location": "scada",
+   "bbox": [
+    0.474,
+    0.144,
+    0.497,
+    0.171
+   ],
+   "confidence": 0.9,
+   "name": "HIGH LEVEL"
+  },
+  {
+   "id": "LAL-040101",
+   "tag": "LAL 040101",
+   "location": "scada",
+   "bbox": [
+    0.495,
+    0.144,
+    0.518,
+    0.171
+   ],
+   "confidence": 0.9,
+   "name": "LOW LEVEL"
+  },
+  {
+   "id": "FIC-040121",
+   "tag": "FIC 040121",
+   "location": "scada",
+   "bbox": [
+    0.516,
+    0.191,
+    0.539,
+    0.219
+   ],
+   "confidence": 0.9,
+   "name": "SPEED",
+   "attributes": {
+    "io_type": "AO",
+    "io_location": "MBR PLC"
+   },
+   "notes": "Labeled SPEED; no flow input drawn"
+  },
+  {
+   "id": "YI-040121A",
+   "tag": "YI 040121A",
+   "location": "scada",
+   "bbox": [
+    0.538,
+    0.191,
+    0.561,
+    0.219
+   ],
+   "confidence": 0.9,
+   "name": "RUNNING",
+   "attributes": {
+    "io_type": "DI",
+    "io_location": "MBR PLC"
+   }
+  },
+  {
+   "id": "YC-040121",
+   "tag": "YC 040121",
+   "location": "scada",
+   "bbox": [
+    0.559,
+    0.191,
+    0.582,
+    0.219
+   ],
+   "confidence": 0.9,
+   "name": "RUN",
+   "attributes": {
+    "io_type": "DO",
+    "io_location": "MBR PLC"
+   }
+  },
+  {
+   "id": "YI-040121B",
+   "tag": "YI 040121B",
+   "location": "scada",
+   "bbox": [
+    0.58,
+    0.191,
+    0.603,
+    0.219
+   ],
+   "confidence": 0.9,
+   "name": "REMOTE",
+   "attributes": {
+    "io_type": "DI",
+    "io_location": "MBR PLC"
+   }
+  },
+  {
+   "id": "TAH-040121",
+   "tag": "TAH 040121",
+   "location": "scada",
+   "bbox": [
+    0.601,
+    0.191,
+    0.624,
+    0.219
+   ],
+   "confidence": 0.9,
+   "name": "HIGH TEMP",
+   "attributes": {
+    "io_type": "DI",
+    "io_location": "MBR PLC"
+   }
+  },
+  {
+   "id": "MAH-040121",
+   "tag": "MAH 040121",
+   "location": "scada",
+   "bbox": [
+    0.622,
+    0.191,
+    0.645,
+    0.219
+   ],
+   "confidence": 0.9,
+   "name": "HIGH MOIST",
+   "attributes": {
+    "io_type": "DI",
+    "io_location": "REMOTE I/O CABINET 2"
+   }
+  },
+  {
+   "id": "ZA-040121",
+   "tag": "ZA 040121",
+   "location": "scada",
+   "bbox": [
+    0.58,
+    0.144,
+    0.603,
+    0.171
+   ],
+   "confidence": 0.9,
+   "name": "FAIL"
+  },
+  {
+   "id": "FIR-040141",
+   "tag": "FIR 040141",
+   "location": "scada",
+   "bbox": [
+    0.665,
+    0.191,
+    0.688,
+    0.219
+   ],
+   "confidence": 0.9,
+   "name": "FLOW",
+   "attributes": {
+    "io_type": "AI",
+    "io_location": "REMOTE I/O CABINET 2"
+   }
+  },
+  {
+   "id": "FAL-040141",
+   "tag": "FAL 040141",
+   "location": "scada",
+   "bbox": [
+    0.686,
+    0.144,
+    0.709,
+    0.171
+   ],
+   "confidence": 0.9,
+   "name": "LOW FLOW"
+  },
+  {
+   "id": "JS-040111",
+   "tag": "JS 040111",
+   "location": "local_panel",
+   "bbox": [
+    0.261,
+    0.301,
+    0.284,
+    0.329
+   ],
+   "confidence": 0.9,
+   "notes": "MCC"
+  },
+  {
+   "id": "HS-040111",
+   "tag": "HS 040111",
+   "location": "local_panel",
+   "bbox": [
+    0.283,
+    0.301,
+    0.306,
+    0.329
+   ],
+   "confidence": 0.9,
+   "notes": "MCC; HOR"
+  },
+  {
+   "id": "TY-040111",
+   "tag": "TY 040111",
+   "location": "local_panel",
+   "bbox": [
+    0.325,
+    0.301,
+    0.348,
+    0.329
+   ],
+   "confidence": 0.9,
+   "notes": "MCC"
+  },
+  {
+   "id": "SS-040121",
+   "tag": "SS 040121",
+   "location": "local_panel",
+   "bbox": [
+    0.506,
+    0.301,
+    0.529,
+    0.329
+   ],
+   "confidence": 0.9,
+   "notes": "MCC; POT/HIM"
+  },
+  {
+   "id": "HS-040121",
+   "tag": "HS 040121",
+   "location": "local_panel",
+   "bbox": [
+    0.559,
+    0.301,
+    0.582,
+    0.329
+   ],
+   "confidence": 0.9,
+   "notes": "MCC; HOR"
+  },
+  {
+   "id": "TY-040121",
+   "tag": "TY 040121",
+   "location": "local_panel",
+   "bbox": [
+    0.601,
+    0.301,
+    0.624,
+    0.329
+   ],
+   "confidence": 0.9,
+   "notes": "MCC"
+  },
+  {
+   "id": "MY-040111",
+   "tag": "MY 040111",
+   "location": "plc",
+   "bbox": [
+    0.346,
+    0.366,
+    0.369,
+    0.393
+   ],
+   "confidence": 0.9,
+   "notes": "Remote I/O cabinet 2"
+  },
+  {
+   "id": "MS-040111",
+   "tag": "MS 040111",
+   "location": "plc",
+   "bbox": [
+    0.368,
+    0.366,
+    0.391,
+    0.393
+   ],
+   "confidence": 0.9,
+   "notes": "Remote I/O cabinet 2"
+  },
+  {
+   "id": "MY-040121",
+   "tag": "MY 040121",
+   "location": "plc",
+   "bbox": [
+    0.622,
+    0.366,
+    0.645,
+    0.393
+   ],
+   "confidence": 0.9,
+   "notes": "Remote I/O cabinet 2"
+  },
+  {
+   "id": "MS-040121",
+   "tag": "MS 040121",
+   "location": "plc",
+   "bbox": [
+    0.643,
+    0.366,
+    0.666,
+    0.393
+   ],
+   "confidence": 0.9,
+   "notes": "Remote I/O cabinet 2"
+  },
+  {
+   "id": "TSH-040111",
+   "tag": "TSH 040111",
+   "location": "field",
+   "bbox": [
+    0.325,
+    0.609,
+    0.348,
+    0.636
+   ],
+   "confidence": 0.9,
+   "measures": {
+    "item": "MXR-040111"
+   }
+  },
+  {
+   "id": "ME-040111",
+   "tag": "ME 040111",
+   "location": "field",
+   "bbox": [
+    0.34,
+    0.609,
+    0.363,
+    0.636
+   ],
+   "confidence": 0.9,
+   "measures": {
+    "item": "MXR-040111"
+   }
+  },
+  {
+   "id": "LSL-040102",
+   "tag": "LSL 040102",
+   "location": "field",
+   "bbox": [
+    0.41,
+    0.609,
+    0.433,
+    0.636
+   ],
+   "confidence": 0.9,
+   "measures": {
+    "item": "TNK-040100"
+   }
+  },
+  {
+   "id": "LSH-040103",
+   "tag": "LSH 040103",
+   "location": "field",
+   "bbox": [
+    0.431,
+    0.609,
+    0.454,
+    0.636
+   ],
+   "confidence": 0.9,
+   "measures": {
+    "item": "TNK-040100"
+   }
+  },
+  {
+   "id": "LT-040101",
+   "tag": "LT 040101",
+   "location": "field",
+   "bbox": [
+    0.453,
+    0.609,
+    0.476,
+    0.636
+   ],
+   "confidence": 0.9
+  },
+  {
+   "id": "LE-040101",
+   "tag": "LE-040101",
+   "location": "field",
+   "bbox": [
+    0.453,
+    0.772,
+    0.476,
+    0.8
+   ],
+   "confidence": 0.9,
+   "measures": {
+    "item": "TNK-040100"
+   }
+  },
+  {
+   "id": "TSH-040121",
+   "tag": "TSH 040121",
+   "location": "field",
+   "bbox": [
+    0.502,
+    0.609,
+    0.525,
+    0.636
+   ],
+   "confidence": 0.9,
+   "measures": {
+    "item": "P1"
+   }
+  },
+  {
+   "id": "ME-040121",
+   "tag": "ME 040121",
+   "location": "field",
+   "bbox": [
+    0.517,
+    0.609,
+    0.54,
+    0.636
+   ],
+   "confidence": 0.9,
+   "measures": {
+    "item": "P1"
+   }
+  },
+  {
+   "id": "TSH-040122",
+   "tag": "TSH 040122",
+   "location": "field",
+   "bbox": [
+    0.559,
+    0.609,
+    0.582,
+    0.636
+   ],
+   "confidence": 0.9,
+   "measures": {
+    "item": "P2"
+   }
+  },
+  {
+   "id": "ME-040122",
+   "tag": "ME 040122",
+   "location": "field",
+   "bbox": [
+    0.573,
+    0.609,
+    0.596,
+    0.636
+   ],
+   "confidence": 0.9,
+   "measures": {
+    "item": "P2"
+   }
+  },
+  {
+   "id": "FIT-040141",
+   "tag": "FIT 040141",
+   "location": "field",
+   "bbox": [
+    0.665,
+    0.466,
+    0.688,
+    0.494
+   ],
+   "confidence": 0.9
+  },
+  {
+   "id": "FE-040141",
+   "tag": "FE-040141",
+   "location": "field",
+   "bbox": [
+    0.665,
+    0.518,
+    0.688,
+    0.546
+   ],
+   "confidence": 0.9,
+   "notes": "Magnetic flowmeter"
+  }
+ ],
+ "lines": [
+  {
+   "id": "L1",
+   "from": "OPC_A1",
+   "to": "TNK-040100",
+   "path": [],
+   "flow_direction": "shown"
+  },
+  {
+   "id": "L2",
+   "from": "OPC_A2",
+   "to": "TNK-040100",
+   "path": [],
+   "flow_direction": "shown"
+  },
+  {
+   "id": "L3",
+   "from": "OPC_A3",
+   "to": "TNK-040100",
+   "path": [],
+   "flow_direction": "shown"
+  },
+  {
+   "id": "L4",
+   "from": "TNK-040100",
+   "to": "P1",
+   "path": [],
+   "flow_direction": "inferred",
+   "notes": "Submersible pump in basin"
+  },
+  {
+   "id": "L5",
+   "from": "TNK-040100",
+   "to": "P2",
+   "path": [],
+   "flow_direction": "inferred",
+   "notes": "Submersible pump in basin"
+  },
+  {
+   "id": "L6",
+   "from": "P1",
+   "to": "OPC_b",
+   "path": [
+    "R1",
+    "CV1",
+    "V1",
+    "R3",
+    "FE-040141",
+    "R4",
+    "V3"
+   ],
+   "flow_direction": "shown"
+  },
+  {
+   "id": "L7",
+   "from": "P2",
+   "to": {
+    "line": "L6",
+    "after": "V1"
+   },
+   "path": [
+    "R2",
+    "CV2",
+    "V2"
+   ],
+   "flow_direction": "inferred"
+  }
+ ],
+ "signals": [
+  {
+   "from": "MXR-040111",
+   "to": "JS-040111",
+   "type": "electrical",
+   "purpose": "status",
+   "confidence": 0.7
+  },
+  {
+   "from": "JS-040111",
+   "to": "YI-040111A",
+   "type": "electrical",
+   "purpose": "status",
+   "confidence": 0.85
+  },
+  {
+   "from": "YC-040111",
+   "to": "HS-040111",
+   "type": "electrical",
+   "purpose": "control",
+   "confidence": 0.85
+  },
+  {
+   "from": "HS-040111",
+   "to": "MXR-040111",
+   "type": "electrical",
+   "purpose": "control",
+   "confidence": 0.7
+  },
+  {
+   "from": "HS-040111",
+   "to": "YI-040111B",
+   "type": "electrical",
+   "purpose": "status",
+   "confidence": 0.85
+  },
+  {
+   "from": "TSH-040111",
+   "to": "TY-040111",
+   "type": "electrical",
+   "purpose": "alarm",
+   "confidence": 0.85
+  },
+  {
+   "from": "TY-040111",
+   "to": "TAH-040111",
+   "type": "electrical",
+   "purpose": "alarm",
+   "confidence": 0.85
+  },
+  {
+   "from": "ME-040111",
+   "to": "MS-040111",
+   "type": "electrical",
+   "purpose": "alarm",
+   "confidence": 0.85
+  },
+  {
+   "from": "MS-040111",
+   "to": "MY-040111",
+   "type": "electrical",
+   "purpose": "alarm",
+   "confidence": 0.85
+  },
+  {
+   "from": "MY-040111",
+   "to": "MAH-040111",
+   "type": "electrical",
+   "purpose": "alarm",
+   "confidence": 0.85
+  },
+  {
+   "from": "YI-040111A",
+   "to": "ZA-040101",
+   "type": "software",
+   "purpose": "alarm",
+   "confidence": 0.85
+  },
+  {
+   "from": "YC-040111",
+   "to": "ZA-040101",
+   "type": "software",
+   "purpose": "alarm",
+   "confidence": 0.85
+  },
+  {
+   "from": "LE-040101",
+   "to": "LT-040101",
+   "type": "electrical",
+   "purpose": "measurement",
+   "confidence": 0.85
+  },
+  {
+   "from": "LT-040101",
+   "to": "LIR-040101",
+   "type": "electrical",
+   "purpose": "measurement",
+   "confidence": 0.85
+  },
+  {
+   "from": "LIR-040101",
+   "to": "LAH-040101",
+   "type": "software",
+   "purpose": "alarm",
+   "confidence": 0.85
+  },
+  {
+   "from": "LIR-040101",
+   "to": "LAL-040101",
+   "type": "software",
+   "purpose": "alarm",
+   "confidence": 0.85
+  },
+  {
+   "from": "LSL-040102",
+   "to": "LAL-040102",
+   "type": "electrical",
+   "purpose": "alarm",
+   "confidence": 0.85
+  },
+  {
+   "from": "LSH-040103",
+   "to": "LAH-040103",
+   "type": "electrical",
+   "purpose": "alarm",
+   "confidence": 0.85
+  },
+  {
+   "from": "FIC-040121",
+   "to": "VFD-040121",
+   "type": "electrical",
+   "purpose": "control",
+   "confidence": 0.85
+  },
+  {
+   "from": "SS-040121",
+   "to": "VFD-040121",
+   "type": "electrical",
+   "purpose": "control",
+   "confidence": 0.75
+  },
+  {
+   "from": "VFD-040121",
+   "to": "P1",
+   "type": "electrical",
+   "purpose": "control",
+   "confidence": 0.75
+  },
+  {
+   "from": "VFD-040121",
+   "to": "YI-040121A",
+   "type": "electrical",
+   "purpose": "status",
+   "confidence": 0.85
+  },
+  {
+   "from": "YC-040121",
+   "to": "HS-040121",
+   "type": "electrical",
+   "purpose": "control",
+   "confidence": 0.85
+  },
+  {
+   "from": "HS-040121",
+   "to": "VFD-040121",
+   "type": "electrical",
+   "purpose": "control",
+   "confidence": 0.7
+  },
+  {
+   "from": "HS-040121",
+   "to": "YI-040121B",
+   "type": "electrical",
+   "purpose": "status",
+   "confidence": 0.85
+  },
+  {
+   "from": "TSH-040121",
+   "to": "TY-040121",
+   "type": "electrical",
+   "purpose": "alarm",
+   "confidence": 0.85
+  },
+  {
+   "from": "TY-040121",
+   "to": "TAH-040121",
+   "type": "electrical",
+   "purpose": "alarm",
+   "confidence": 0.85
+  },
+  {
+   "from": "ME-040121",
+   "to": "MS-040121",
+   "type": "electrical",
+   "purpose": "alarm",
+   "confidence": 0.85
+  },
+  {
+   "from": "MS-040121",
+   "to": "MY-040121",
+   "type": "electrical",
+   "purpose": "alarm",
+   "confidence": 0.85
+  },
+  {
+   "from": "MY-040121",
+   "to": "MAH-040121",
+   "type": "electrical",
+   "purpose": "alarm",
+   "confidence": 0.85
+  },
+  {
+   "from": "YI-040121A",
+   "to": "ZA-040121",
+   "type": "software",
+   "purpose": "alarm",
+   "confidence": 0.85
+  },
+  {
+   "from": "YC-040121",
+   "to": "ZA-040121",
+   "type": "software",
+   "purpose": "alarm",
+   "confidence": 0.85
+  },
+  {
+   "from": "FE-040141",
+   "to": "FIT-040141",
+   "type": "electrical",
+   "purpose": "measurement",
+   "confidence": 0.85
+  },
+  {
+   "from": "FIT-040141",
+   "to": "FIR-040141",
+   "type": "electrical",
+   "purpose": "measurement",
+   "confidence": 0.85
+  },
+  {
+   "from": "FIR-040141",
+   "to": "FAL-040141",
+   "type": "software",
+   "purpose": "alarm",
+   "confidence": 0.85
+  }
+ ],
+ "off_page_connectors": [
+  {
+   "id": "OPC_A1",
+   "direction": "in",
+   "name": "A EQUIPMENT GAL PS INFLUENT REF SHT P208",
+   "other_drawing": "P-208",
+   "bbox": [
+    0.057,
+    0.569,
+    0.121,
+    0.589
+   ]
+  },
+  {
+   "id": "OPC_A2",
+   "direction": "in",
+   "name": "A SCREENED INFLT FROM HEADWORKS REF SHT P101",
+   "other_drawing": "P-101",
+   "bbox": [
+    0.057,
+    0.601,
+    0.121,
+    0.621
+   ]
+  },
+  {
+   "id": "OPC_A3",
+   "direction": "in",
+   "name": "A pH ADJUSTMENT REF SHT P207",
+   "other_drawing": "P-207",
+   "bbox": [
+    0.057,
+    0.633,
+    0.121,
+    0.653
+   ]
+  },
+  {
+   "id": "OPC_b",
+   "direction": "out",
+   "name": "b RECYCLE TO PA-01 REF SHT P202",
+   "other_drawing": "P-202",
+   "other_item": "PA-01",
+   "bbox": [
+    0.811,
+    0.52,
+    0.875,
+    0.544
+   ]
+  }
+ ],
+ "boundaries": [],
+ "tiles_reviewed": [
+  "r1c1",
+  "r1c2",
+  "r1c3",
+  "r1c4",
+  "r2c1",
+  "r2c2",
+  "r2c3",
+  "r2c4",
+  "r3c1",
+  "r3c2",
+  "r3c3",
+  "r3c4"
+ ],
+ "unreadable": [
+  "Basin outlet at lower right rises to a valve symbol and stops; no connector or label",
+  "Pump 040122 controls not drawn ('TYPICAL FOR 2 PUMPS'); TSH-040122 and ME-040122 signal lines leave upward with no destination"
+ ]
+}
