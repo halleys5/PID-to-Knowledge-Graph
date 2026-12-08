@@ -57,3 +57,14 @@ def test_non_isa_or_ambiguous(tag):
     # parsed when they cannot be ISA tags at all.
     if tag in ("HELLO", "12345", "SB-1200X-Y-Z"):
         assert p is None
+
+
+def test_ww_numbering_styles():
+    # Water/wastewater sets often use six-digit numbers and area.loop numbers.
+    t = parse_isa_tag("FIT-040141")
+    assert t is not None and t.loop_key == "F-040141" and t.role == "transmitter"
+    t = parse_isa_tag("FIT 100.002")
+    assert t is not None and t.number == "100.002" and t.loop_key == "F-100.002"
+    t = parse_isa_tag("LIT-100.114A")
+    assert t is not None and t.number == "100.114" and t.suffix == "A"
+    assert parse_isa_tag("LSH-100.") is None  # truncated tag stays unparsed
