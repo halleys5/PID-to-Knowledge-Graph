@@ -151,11 +151,14 @@ TEMPLATE = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
+<meta name="claude:search" content="Review page for P&amp;ID sheets read into a process knowledge graph. Each extracted instrument, piece of equipment, pipe run and signal line is redrawn where it sits on the drawing, over or beside the original sheet, so missed or misplaced items stand out. Sheet tabs, overlay and side-by-side views, zoom and pan, click an item for its connections, QA flags listed per sheet.">
 <style>
 :root{--bg:#f6f5f2;--panel:#fff;--ink:#1d2327;--muted:#66707a;--line:#d9d6cf;--accent:#1f5fa8;
 --proc:#1d2327;--sig:#1f5fa8;--soft:#7b4fb0;--meas:#8a8f96;--warn:#c4600a;--err:#c0262d;--equip:#e9f0f7;--hi:#f2c200}
-@media (prefers-color-scheme:dark){:root{--bg:#15181b;--panel:#1d2125;--ink:#e6e8ea;--muted:#9aa3ab;--line:#33393f;
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15181b;--panel:#1d2125;--ink:#e6e8ea;--muted:#9aa3ab;--line:#33393f;
 --accent:#6fa8e8;--proc:#e6e8ea;--sig:#6fa8e8;--soft:#b48be0;--meas:#7d858d;--warn:#f0954a;--err:#ff6b6b;--equip:#22303d;--hi:#f2c200}}
+:root[data-theme=dark]{--bg:#15181b;--panel:#1d2125;--ink:#e6e8ea;--muted:#9aa3ab;--line:#33393f;
+--accent:#6fa8e8;--proc:#e6e8ea;--sig:#6fa8e8;--soft:#b48be0;--meas:#7d858d;--warn:#f0954a;--err:#ff6b6b;--equip:#22303d;--hi:#f2c200}
 *{box-sizing:border-box}body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);
 height:100vh;display:flex;flex-direction:column}
 header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
