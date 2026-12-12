@@ -191,6 +191,7 @@ aside h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(
 <label class="t"><input type="checkbox" id="cS" checked>Signals</label>
 <label class="t"><input type="checkbox" id="cM">Measures</label>
 <label class="t"><input type="checkbox" id="cN" checked>Names</label>
+<button id="zi" style="border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;padding:5px 10px;cursor:pointer">+</button><button id="zo" style="border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;padding:5px 10px;cursor:pointer">−</button>
 <button id="fit" style="border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;padding:5px 10px;cursor:pointer">Fit</button>
 </header>
 <main><div id="stage"></div><aside>
@@ -208,6 +209,7 @@ function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt
 const tabs=$('#tabs');DATA.sheets.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.sheet;b.title=s.title;b.onclick=()=>{cur=i;vb=null;sel=null;render()};tabs.appendChild(b)});
 document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;render()});
 ['#op','#cP','#cS','#cM','#cN'].forEach(s=>$(s).oninput=()=>render());$('#fit').onclick=()=>{vb=null;render()};
+const zb=f=>{if(!vb)return;const cx=vb[0]+vb[2]/2,cy=vb[1]+vb[3]/2;vb=[cx-vb[2]*f/2,cy-vb[3]*f/2,vb[2]*f,vb[3]*f];syncVB()};$('#zi').onclick=()=>zb(1/1.5);$('#zo').onclick=()=>zb(1.5);
 function center(b){return[(b[0]+b[2])/2*W,(b[1]+b[3])/2*W*S().aspect]}
 function S(){return DATA.sheets[cur]}
 function confStroke(c){return c<0.7?'var(--warn)':null}
@@ -261,14 +263,22 @@ function drawSheet(svg,withDrawing,withRedraw){
     it.onclick=e=>{e.stopPropagation();sel=sel===i.id?null:i.id;render()};
   });
 }
-function attachPanZoom(svg){let drag=null;
-  svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect(),f=e.deltaY>0?1.15:1/1.15;
-    const mx=vb[0]+(e.clientX-r.left)/r.width*vb[2],my=vb[1]+(e.clientY-r.top)/r.height*vb[3];
-    vb=[mx-(mx-vb[0])*f,my-(my-vb[1])*f,vb[2]*f,vb[3]*f];syncVB()},{passive:false});
-  svg.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,vb[0],vb[1]];svg.setPointerCapture(e.pointerId)});
-  svg.addEventListener('pointermove',e=>{if(!drag)return;const r=svg.getBoundingClientRect();
-    vb[0]=drag[2]-(e.clientX-drag[0])/r.width*vb[2];vb[1]=drag[3]-(e.clientY-drag[1])/r.height*vb[3];syncVB()});
-  svg.addEventListener('pointerup',()=>drag=null);svg.addEventListener('click',()=>{if(sel){sel=null;render()}})}
+function attachPanZoom(svg){const pts=new Map();let drag=null,pinch=null;
+  const toVB=(x,y)=>{const r=svg.getBoundingClientRect();return[vb[0]+(x-r.left)/r.width*vb[2],vb[1]+(y-r.top)/r.height*vb[3]]};
+  function zoomAt(x,y,f){const[mx,my]=toVB(x,y);vb=[mx-(mx-vb[0])*f,my-(my-vb[1])*f,vb[2]*f,vb[3]*f];syncVB()}
+  svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY>0?1.15:1/1.15)},{passive:false});
+  svg.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);svg.setPointerCapture(e.pointerId);
+    if(pts.size===1)drag=[e.clientX,e.clientY,vb[0],vb[1]];
+    else if(pts.size===2){const[p1,p2]=[...pts.values()];pinch=Math.hypot(p1[0]-p2[0],p1[1]-p2[1]);drag=null}});
+  svg.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pts.size===2&&pinch){const[p1,p2]=[...pts.values()],d=Math.hypot(p1[0]-p2[0],p1[1]-p2[1]);
+      if(d>0){zoomAt((p1[0]+p2[0])/2,(p1[1]+p2[1])/2,pinch/d);pinch=d}}
+    else if(drag){const r=svg.getBoundingClientRect();vb[0]=drag[2]-(e.clientX-drag[0])/r.width*vb[2];
+      vb[1]=drag[3]-(e.clientY-drag[1])/r.height*vb[3];syncVB()}});
+  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;
+    if(pts.size===1){const[q]=[...pts.values()];drag=[q[0],q[1],vb[0],vb[1]]}else if(!pts.size)drag=null};
+  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+  svg.addEventListener('click',()=>{if(sel){sel=null;render()}})}
 function syncVB(){document.querySelectorAll('.pane svg').forEach(s=>s.setAttribute('viewBox',vb.join(' ')))}
 function zoomTo(b){const s=S(),H=W*s.aspect,pad=.06;vb=[(b[0]-pad)*W,(b[1]-pad)*H,(b[2]-b[0]+2*pad)*W,(b[3]-b[1]+2*pad)*H];render()}
 function render(){const s=S();
